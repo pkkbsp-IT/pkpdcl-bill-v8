@@ -29,6 +29,16 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Cache Buildozer SDK, NDK and packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.buildozer
+            .buildozer/android/platform/build-*/packages
+          key: buildozer-cache-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
+          restore-keys: |
+            buildozer-cache-${{ runner.os }}-py3.11-
+
       - name: Install system dependencies
         run: |
           sudo apt-get update
