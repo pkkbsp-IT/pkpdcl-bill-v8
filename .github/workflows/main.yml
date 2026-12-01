@@ -35,9 +35,9 @@ jobs:
           path: |
             ~/.buildozer
             .buildozer/android/platform/build-*/packages
-          key: buildozer-cache-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
+          key: buildozer-cache-v2-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
           restore-keys: |
-            buildozer-cache-${{ runner.os }}-py3.11-
+            buildozer-cache-v2-${{ runner.os }}-py3.11-
 
       - name: Install system dependencies
         run: |
@@ -78,7 +78,7 @@ jobs:
           export PATH="$HOME/.local/bin:$PATH"
 
           set +e
-          buildozer android debug 2>&1 | tee build.log
+          yes | buildozer android debug 2>&1 | tee build.log
           EXIT_CODE=${PIPESTATUS[0]}
           set -e
 
@@ -116,7 +116,7 @@ jobs:
         if: steps.strip_so.outputs.removed == '1'
         run: |
           export PATH="$HOME/.local/bin:$PATH"
-          buildozer android debug 2>&1 | tee -a build.log
+          yes | buildozer android debug 2>&1 | tee -a build.log
 
       - name: Upload APK
         if: success()
