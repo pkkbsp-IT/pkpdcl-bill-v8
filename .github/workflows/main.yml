@@ -35,9 +35,9 @@ jobs:
           path: |
             ~/.buildozer
             .buildozer/android/platform/build-*/packages
-          key: buildozer-cache-v9-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
+          key: buildozer-cache-v11-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
           restore-keys: |
-            buildozer-cache-v9-${{ runner.os }}-py3.11-
+            buildozer-cache-v11-${{ runner.os }}-py3.11-
 
       - name: Install system dependencies
         env:
@@ -89,19 +89,10 @@ jobs:
             {
               echo "APK BUILD FAILED! EXIT_CODE=$EXIT_CODE"
               echo "=== REAL ERROR LINES ==="
-              grep -iE "(^|[[:space:]])(fatal error:|error:|clang.*error|undefined reference|no such file or directory|modulenotfounderror|importerror|failed building wheel|dependency for .* not resolved)" build.log | grep -v "performance hint:" | tail -n 40 || true
+              grep -iE "(^|[[:space:]])(fatal error:|error:|clang.*error|undefined reference|no such file or directory|modulenotfounderror|importerror|failed building wheel|dependency for .* not resolved|no matching distribution|could not find a version|traceback|exception)" build.log | grep -v "performance hint:" | tail -n 40 || true
               echo ""
-              echo "=== AROUND FIRST config.pxi (-25 to +25) ==="
-              FIRST_LINE=$(grep -n "config.pxi" build.log | head -n 1 | cut -d: -f1 || true)
-              if [ -n "$FIRST_LINE" ]; then
-                START=$((FIRST_LINE - 25))
-                END=$((FIRST_LINE + 25))
-                [ "$START" -lt 1 ] && START=1
-                sed -n "${START},${END}p" build.log || true
-              fi
-              echo ""
-              echo "=== 35 LINES BEFORE COMMAND FAILED ==="
-              grep -n -B 35 -A 5 "Command failed:" build.log | tail -n 80 || true
+              echo "=== LAST 60 LINES OF build.log ==="
+              tail -n 60 build.log || true
             } | tee error_summary.txt
             exit "$EXIT_CODE"
           fi
