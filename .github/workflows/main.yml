@@ -40,16 +40,17 @@ jobs:
             buildozer-cache-v2-${{ runner.os }}-py3.11-
 
       - name: Install system dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
           sudo apt-get update
-          sudo apt-get install -y \
+          sudo apt-get install -y --no-install-recommends \
             git zip unzip file \
             build-essential ccache \
             autoconf automake libtool \
-            pkg-config cmake \
+            pkg-config \
             zlib1g-dev \
-            libncurses5-dev libncursesw5-dev \
-            libtinfo5 libffi-dev libssl-dev \
+            libffi-dev libssl-dev \
             libltdl-dev
 
       - name: Install Buildozer and Cython
