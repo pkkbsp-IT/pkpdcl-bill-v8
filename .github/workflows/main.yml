@@ -35,9 +35,9 @@ jobs:
           path: |
             ~/.buildozer
             .buildozer/android/platform/build-*/packages
-          key: buildozer-cache-v6-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
+          key: buildozer-cache-v7-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
           restore-keys: |
-            buildozer-cache-v6-${{ runner.os }}-py3.11-
+            buildozer-cache-v7-${{ runner.os }}-py3.11-
 
       - name: Install system dependencies
         env:
@@ -45,7 +45,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            git zip unzip file \
+            git zip unzip file ant \
             build-essential ccache \
             autoconf automake libtool \
             pkg-config \
