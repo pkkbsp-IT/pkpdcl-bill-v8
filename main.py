@@ -1,49 +1,28 @@
-from kivy.app import App
-from kivy.uix.boxlayout import BoxLayout
-from kivy.uix.label import Label
-from kivy.uix.button import Button
-from kivy.core.window import Window
+[app]
+title = PKPDCL Bill Calculator
+package.name = pkpdclbilling
+package.domain = org.pkpdcl
 
+source.dir = .
+source.include_exts = py,png,jpg,kv,atlas
 
-class PKPDCLRoot(BoxLayout):
-    def __init__(self, **kwargs):
-        super().__init__(orientation="vertical", padding=20, spacing=15, **kwargs)
+version = 8.1
 
-        self.title_label = Label(
-            text="PKPDCL Bill Calculator",
-            font_size="24sp",
-            size_hint_y=None,
-            height=60,
-        )
-        self.status_label = Label(
-            text="App initialized successfully.\nReady for billing features.",
-            font_size="16sp",
-            halign="center",
-            valign="middle",
-        )
-        self.status_label.bind(size=self.status_label.setter("text_size"))
+requirements = python3,kivy==2.3.0,pillow,qrcode,pyjnius,reportlab
 
-        self.test_btn = Button(
-            text="Test Action",
-            font_size="18sp",
-            size_hint_y=None,
-            height=60,
-        )
-        self.test_btn.bind(on_press=self.on_test_click)
+orientation = portrait
+fullscreen = 0
 
-        self.add_widget(self.title_label)
-        self.add_widget(self.status_label)
-        self.add_widget(self.test_btn)
+android.permissions = INTERNET,CAMERA,ACCESS_FINE_LOCATION,ACCESS_COARSE_LOCATION,READ_EXTERNAL_STORAGE,WRITE_EXTERNAL_STORAGE
 
-    def on_test_click(self, instance):
-        self.status_label.text = "Button working properly on Android!"
+android.api = 34
+android.minapi = 23
+android.ndk = 25b
+android.accept_sdk_license = True
+android.archs = arm64-v8a
 
+icon.filename = %(source.dir)s/pkpdcl_logo.png
 
-class PKPDCLBillApp(App):
-    def build(self):
-        self.title = "PKPDCL Bill Calculator"
-        return PKPDCLRoot()
-
-
-if __name__ == "__main__":
-    PKPDCLBillApp().run()
+[buildozer]
+log_level = 2
+warn_on_root = 1
