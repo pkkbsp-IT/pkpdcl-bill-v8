@@ -20,7 +20,7 @@ version = 0.8
 
 # (list) Application requirements
 # comma separated e.g. requirements = sqlite3,kivy
-requirements = python3,kivy==2.3.0,pillow,qrcode,pyjnius,reportlab
+requirements = python3,kivy==2.3.0,pillow,qrcode,pyjnius
 
 # (str) Custom source folders for requirements
 # Sets custom sourcefolders for requirements with a comma separated list
