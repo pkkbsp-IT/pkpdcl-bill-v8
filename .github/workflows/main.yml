@@ -1,21 +1,22 @@
-APK BUILD FAILED! EXIT_CODE=1
-=== REAL ERROR LINES ===
-Traceback (most recent call last):
+[app]
 
-=== LAST 60 LINES OF build.log ===
-Traceback (most recent call last):
-  File "/home/runner/.local/bin/buildozer", line 6, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/home/runner/.local/lib/python3.11/site-packages/buildozer/scripts/client.py", line 13, in main
-    Buildozer().run_command(sys.argv[1:])
-    ^^^^^^^^^^^
-  File "/home/runner/.local/lib/python3.11/site-packages/buildozer/__init__.py", line 127, in __init__
-    self.config.read(filename, "utf-8")
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/configparser.py", line 719, in read
-    self._read(fp, filename)
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/configparser.py", line 1110, in _read
-    raise MissingSectionHeaderError(fpname, lineno, line)
-configparser.MissingSectionHeaderError: File contains no section headers.
-file: 'buildozer.spec', line: 1
-'name: Build PKPDCL APK\n'
+title = PKPDCL Bill Calculator
+package.name = pkpdclbilling
+package.domain = org.pkpdcl
+
+source.dir = .
+source.include_exts = py,png,jpg,kv,atlas,xlsx,ttf
+version = 0.8
+
+requirements = python3,kivy==2.3.0,cython==3.0.11,pillow==10.4.0,qrcode,pyjnius
+
+orientation = portrait
+fullscreen = 0
+
+android.permissions = INTERNET,WRITE_EXTERNAL_STORAGE,READ_EXTERNAL_STORAGE,CAMERA,ACCESS_FINE_LOCATION,ACCESS_COARSE_LOCATION
+android.api = 34
+android.minapi = 28
+android.ndk = 28c
+android.archs = arm64-v8a
+
+p4a.branch = master
