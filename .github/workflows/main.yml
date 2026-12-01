@@ -35,9 +35,9 @@ jobs:
           path: |
             ~/.buildozer
             .buildozer/android/platform/build-*/packages
-          key: buildozer-cache-v5-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
+          key: buildozer-cache-v6-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
           restore-keys: |
-            buildozer-cache-v5-${{ runner.os }}-py3.11-
+            buildozer-cache-v6-${{ runner.os }}-py3.11-
 
       - name: Install system dependencies
         env:
@@ -90,12 +90,13 @@ jobs:
               echo "=== REAL ERROR LINES ==="
               grep -iE "(^|[[:space:]])(fatal error:|error:|clang.*error|undefined reference|no such file or directory|modulenotfounderror|importerror|failed building wheel|dependency for .* not resolved)" build.log | grep -v "performance hint:" | tail -n 40 || true
               echo ""
-              echo "=== 30 LINES BEFORE FIRST config.pxi ==="
+              echo "=== AROUND FIRST config.pxi (-25 to +25) ==="
               FIRST_LINE=$(grep -n "config.pxi" build.log | head -n 1 | cut -d: -f1 || true)
               if [ -n "$FIRST_LINE" ]; then
-                START=$((FIRST_LINE - 30))
+                START=$((FIRST_LINE - 25))
+                END=$((FIRST_LINE + 25))
                 [ "$START" -lt 1 ] && START=1
-                sed -n "${START},${FIRST_LINE}p" build.log || true
+                sed -n "${START},${END}p" build.log || true
               fi
               echo ""
               echo "=== 35 LINES BEFORE COMMAND FAILED ==="
