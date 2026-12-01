@@ -422,7 +422,6 @@ class PKPDCLFullApp(App):
     def calculate_bill_breakdown(self, units, stored_amt=None, load_kw=1.0):
         u_f = max(0.0, float(units or 0.0))
 
-        # 201-400 units mein 100 units free (0-300 ke barabar units par charge)
         if 201.0 <= u_f <= 400.0:
             chargeable_units = max(0.0, u_f - 100.0)
         else:
@@ -431,7 +430,6 @@ class PKPDCLFullApp(App):
         slab_energy = self.calculate_cg_energy_charge(chargeable_units)
         fixed_charge = self.calculate_cg_fixed_charge(load_kw)
 
-        # 0-200 units mein half bill (50% relief)
         if u_f <= 200.0:
             scheme_relief = round(-(slab_energy * 0.5), 2)
         else:
@@ -962,7 +960,6 @@ class PKPDCLFullApp(App):
         conn.commit()
         conn.close()
 
-        # Har nayi reading save hote hi lock dobara band karein
         self.reset_consumer_photo_lock(consumer_no, clear_existing_file=True)
         self._active_photo_target = None
 
