@@ -8,7 +8,7 @@ source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,xlsx,ttf
 version = 0.8
 
-requirements = python3,kivy==2.3.0,cython==3.0.11,pillow==10.4.0,qrcode,pyjnius,reportlab
+requirements = python3,kivy==2.3.0,cython==3.0.11,pillow==10.4.0,qrcode,pyjnius
 
 orientation = portrait
 fullscreen = 0
