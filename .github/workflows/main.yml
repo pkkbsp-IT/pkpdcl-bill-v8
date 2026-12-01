@@ -35,9 +35,9 @@ jobs:
           path: |
             ~/.buildozer
             .buildozer/android/platform/build-*/packages
-          key: buildozer-cache-v14-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
+          key: buildozer-cache-v17-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
           restore-keys: |
-            buildozer-cache-v14-${{ runner.os }}-py3.11-
+            buildozer-cache-v17-${{ runner.os }}-py3.11-
 
       - name: Install system dependencies
         env:
@@ -53,6 +53,7 @@ jobs:
             libffi-dev libssl-dev \
             libltdl-dev \
             libjpeg-dev libpng-dev libfreetype6-dev
+          gcc --version
 
       - name: Install Buildozer and Cython
         run: |
@@ -78,7 +79,7 @@ jobs:
         shell: bash
         run: |
           export PATH="$HOME/.local/bin:$PATH"
-          export CFLAGS="${CFLAGS:-} -Wno-error=incompatible-function-pointer-types -Wno-incompatible-function-pointer-types"
+          unset CFLAGS
 
           set +e
           yes | buildozer android debug 2>&1 | tee build.log
@@ -88,11 +89,14 @@ jobs:
           if [ "$EXIT_CODE" -ne 0 ]; then
             {
               echo "APK BUILD FAILED! EXIT_CODE=$EXIT_CODE"
-              echo "=== REAL ERROR LINES ==="
-              grep -iE "(^|[[:space:]])(fatal error:|error:|clang.*error|undefined reference|no such file or directory|modulenotfounderror|importerror|failed building wheel|dependency for .* not resolved|no matching distribution|could not find a version|traceback|exception)" build.log | grep -v "performance hint:" | tail -n 40 || true
+              echo "=== AROUND LAST COMMAND ERROR ==="
+              grep -n -B 45 -A 5 "Buildozer failed to execute the last command" build.log | tail -n 80 || true
               echo ""
-              echo "=== LAST 60 LINES OF build.log ==="
-              tail -n 60 build.log || true
+              echo "=== REAL ERROR LINES ==="
+              grep -iE "(^|[[:space:]])(fatal error:|error:|clang.*error|undefined reference|no such file or directory|modulenotfounderror|importerror|failed building wheel|dependency for .* not resolved|no matching distribution|could not find a version|traceback|exception|c compiler cannot create executables)" build.log | grep -v "performance hint:" | tail -n 40 || true
+              echo ""
+              echo "=== LAST 50 LINES OF build.log ==="
+              tail -n 50 build.log || true
             } | tee error_summary.txt
             exit "$EXIT_CODE"
           fi
@@ -119,7 +123,7 @@ jobs:
         if: steps.strip_so.outputs.removed == '1'
         run: |
           export PATH="$HOME/.local/bin:$PATH"
-          export CFLAGS="${CFLAGS:-} -Wno-error=incompatible-function-pointer-types -Wno-incompatible-function-pointer-types"
+          unset CFLAGS
           yes | buildozer android debug 2>&1 | tee -a build.log
 
       - name: Upload APK
