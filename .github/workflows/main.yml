@@ -35,9 +35,9 @@ jobs:
           path: |
             ~/.buildozer
             .buildozer/android/platform/build-*/packages
-          key: buildozer-cache-v7-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
+          key: buildozer-cache-v9-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
           restore-keys: |
-            buildozer-cache-v7-${{ runner.os }}-py3.11-
+            buildozer-cache-v9-${{ runner.os }}-py3.11-
 
       - name: Install system dependencies
         env:
@@ -78,6 +78,7 @@ jobs:
         shell: bash
         run: |
           export PATH="$HOME/.local/bin:$PATH"
+          export CFLAGS="${CFLAGS:-} -Wno-error=incompatible-function-pointer-types -Wno-incompatible-function-pointer-types"
 
           set +e
           yes | buildozer android debug 2>&1 | tee build.log
@@ -127,6 +128,7 @@ jobs:
         if: steps.strip_so.outputs.removed == '1'
         run: |
           export PATH="$HOME/.local/bin:$PATH"
+          export CFLAGS="${CFLAGS:-} -Wno-error=incompatible-function-pointer-types -Wno-incompatible-function-pointer-types"
           yes | buildozer android debug 2>&1 | tee -a build.log
 
       - name: Upload APK
