@@ -35,9 +35,9 @@ jobs:
           path: |
             ~/.buildozer
             .buildozer/android/platform/build-*/packages
-          key: buildozer-cache-v3-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
+          key: buildozer-cache-v4-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
           restore-keys: |
-            buildozer-cache-v3-${{ runner.os }}-py3.11-
+            buildozer-cache-v4-${{ runner.os }}-py3.11-
 
       - name: Install system dependencies
         env:
@@ -72,6 +72,8 @@ jobs:
       - name: Clean stale build folders
         run: |
           rm -rf .buildozer/android/platform/build-*/build/other_builds/fonttools || true
+          rm -rf .buildozer/android/platform/build-*/build/other_builds/kivy || true
+          rm -rf .buildozer/android/platform/build-*/build/other_builds/sdl2* || true
           rm -rf .buildozer/android/app/_python_bundle || true
 
       - name: Build Android APK
@@ -88,7 +90,7 @@ jobs:
             {
               echo "APK BUILD FAILED! EXIT_CODE=$EXIT_CODE"
               echo "=== REAL ERROR LINES ==="
-              grep -iE "(^|[[:space:]])(fatal error:|error:|clang.*error|undefined reference|no such file or directory|modulenotfounderror|importerror|failed building wheel)" build.log | grep -v "performance hint:" | tail -n 40 || true
+              grep -iE "(^|[[:space:]])(fatal error:|error:|clang.*error|undefined reference|no such file or directory|modulenotfounderror|importerror|failed building wheel|dependency for .* not resolved)" build.log | grep -v "performance hint:" | tail -n 40 || true
               echo ""
               echo "=== 35 LINES BEFORE COMMAND FAILED ==="
               grep -n -B 35 -A 5 "Command failed:" build.log | tail -n 80 || true
