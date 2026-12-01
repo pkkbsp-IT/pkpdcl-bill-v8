@@ -42,4 +42,4 @@ android.minapi = 28
 android.ndk = 25b
 
 # (str) python-for-android branch to use
-p4a.branch = develop
+p4a.branch = master
