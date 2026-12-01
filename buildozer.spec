@@ -4,16 +4,17 @@ package.name = pkpdclbilling
 package.domain = org.pkpdcl
 
 source.dir = .
-source.include_exts = py,png,jpg,kv,atlas
+source.include_exts = py,png,jpg,kv,atlas,xlsx
 
 version = 8.0
 
 requirements = python3,kivy==2.3.0,pillow,qrcode,pyjnius,reportlab
+p4a.local_recipes = ./recipes
 
 orientation = portrait
 fullscreen = 0
 
-android.permissions = INTERNET,CAMERA,ACCESS_FINE_LOCATION,ACCESS_COARSE_LOCATION,READ_EXTERNAL_STORAGE,WRITE_EXTERNAL_STORAGE
+android.permissions = INTERNET,READ_EXTERNAL_STORAGE,WRITE_EXTERNAL_STORAGE
 
 android.api = 34
 android.minapi = 23
