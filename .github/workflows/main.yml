@@ -1,56 +1,164 @@
-APK BUILD FAILED! EXIT_CODE=1
-=== AROUND LAST COMMAND ERROR ===
+name: Build PKPDCL APK
 
-=== REAL ERROR LINES ===
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 
-=== LAST 50 LINES OF build.log ===
-10.1 YOU EXPRESSLY UNDERSTAND AND AGREE THAT YOUR USE OF THE SDK IS AT YOUR SOLE RISK AND THAT THE SDK IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF ANY KIND FROM GOOGLE.
+permissions:
+  contents: read
 
-10.2 YOUR USE OF THE SDK AND ANY MATERIAL DOWNLOADED OR OTHERWISE OBTAINED THROUGH THE USE OF THE SDK IS AT YOUR OWN DISCRETION AND RISK AND YOU ARE SOLELY RESPONSIBLE FOR ANY DAMAGE TO YOUR COMPUTER SYSTEM OR OTHER DEVICE OR LOSS OF DATA THAT RESULTS FROM SUCH USE.
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
 
-10.3 GOOGLE FURTHER EXPRESSLY DISCLAIMS ALL WARRANTIES AND CONDITIONS OF ANY KIND, WHETHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO THE IMPLIED WARRANTIES AND CONDITIONS OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
-11. LIMITATION OF LIABILITY
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
 
-11.1 YOU EXPRESSLY UNDERSTAND AND AGREE THAT GOOGLE, ITS SUBSIDIARIES AND AFFILIATES, AND ITS LICENSORS SHALL NOT BE LIABLE TO YOU UNDER ANY THEORY OF LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR EXEMPLARY DAMAGES THAT MAY BE INCURRED BY YOU, INCLUDING ANY LOSS OF DATA, WHETHER OR NOT GOOGLE OR ITS REPRESENTATIVES HAVE BEEN ADVISED OF OR SHOULD HAVE BEEN AWARE OF THE POSSIBILITY OF ANY SUCH LOSSES ARISING.
+      - name: Cache Buildozer SDK, NDK and packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.buildozer
+            .buildozer/android/platform/build-*/packages
+          key: buildozer-cache-v25-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
+          restore-keys: |
+            buildozer-cache-v25-${{ runner.os }}-py3.11-
 
+      - name: Install system dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            git zip unzip file ant \
+            build-essential ccache \
+            autoconf automake libtool \
+            pkg-config \
+            zlib1g-dev \
+            libffi-dev libssl-dev \
+            libltdl-dev \
+            libjpeg-dev libpng-dev libfreetype6-dev
+          gcc --version
 
-12. Indemnification
+      - name: Install Buildozer and Cython
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --user \
+            buildozer==1.5.0 \
+            cython==3.1.2 \
+            setuptools wheel
 
-12.1 To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless Google, its affiliates and their respective directors, officers, employees and agents from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from (a) your use of the SDK, (b) any application you develop on the SDK that infringes any copyright, trademark, trade secret, trade dress, patent or other intellectual property right of any person or defames any person or violates their rights of publicity or privacy, and (c) any non-compliance by you with the License Agreement.
+      - name: Check project files
+        run: |
+          echo "Checking project..."
+          ls -la
+          test -f buildozer.spec
+          echo "Buildozer spec found!"
 
+      - name: Clean stale build folders
+        run: |
+          rm -rf .buildozer/android/platform/build-* || true
+          rm -rf .buildozer/android/app/_python_bundle || true
 
-13. Changes to the License Agreement
+      - name: Build Android APK
+        shell: bash
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          unset CFLAGS
 
-13.1 Google may make changes to the License Agreement as it distributes new versions of the SDK. When these changes are made, Google will make a new version of the License Agreement available on the website where the SDK is made available.
+          SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK_DIR/licenses"
+          printf "24333f8a63b6825ea9c5514f83c2829b004d1fee\n" > "$SDK_DIR/licenses/android-sdk-license"
+          printf "84831b9409646a918e30573bab4c9c91346d8abd\n" > "$SDK_DIR/licenses/android-sdk-preview-license"
 
+          for sdkmanager_bin in $(find "$SDK_DIR" -name "sdkmanager" -type f 2>/dev/null || true); do
+            yes | "$sdkmanager_bin" --sdk_root="$SDK_DIR" --licenses >/dev/null 2>&1 || true
+            yes | "$sdkmanager_bin" --sdk_root="$SDK_DIR" "platforms;android-34" "build-tools;34.0.0" >/dev/null 2>&1 || true
+          done
 
-14. General Legal Terms
+          set +e
+          yes | buildozer android debug 2>&1 | tee build.log
+          EXIT_CODE=${PIPESTATUS[0]}
+          set -e
 
-14.1 The License Agreement constitutes the whole legal agreement between you and Google and governs your use of the SDK (excluding any services which Google may provide to you under a separate written agreement), and completely replaces any prior agreements between you and Google in relation to the SDK.
+          ls -lh bin/ 2>/dev/null || true
 
-14.2 You agree that if Google does not exercise or enforce any legal right or remedy which is contained in the License Agreement (or which Google has the benefit of under any applicable law), this will not be taken to be a formal waiver of Google's rights and that those rights or remedies will still be available to Google.
+          if ls bin/*.apk >/dev/null 2>&1; then
+            echo "APK file found in bin/! Proceeding with packaging/upload."
+            exit 0
+          fi
 
-14.3 If any court of law, having the jurisdiction to decide on this matter, rules that any provision of the License Agreement is invalid, then that provision will be removed from the License Agreement without affecting the rest of the License Agreement. The remaining provisions of the License Agreement will continue to be valid and enforceable.
+          if [ "$EXIT_CODE" -ne 0 ]; then
+            {
+              echo "APK BUILD FAILED! EXIT_CODE=$EXIT_CODE"
+              echo "=== AROUND LAST COMMAND ERROR ==="
+              grep -n -B 45 -A 5 "Buildozer failed to execute the last command" build.log | tail -n 80 || true
+              echo ""
+              echo "=== REAL ERROR LINES ==="
+              grep -iE "(^|[[:space:]])(fatal error:|error:|clang.*error|undefined reference|no such file or directory|modulenotfounderror|importerror|failed building wheel|dependency for .* not resolved|no matching distribution|could not find a version|traceback|exception|c compiler cannot create executables|aidl not found|license is not accepted)" build.log | grep -v "performance hint:" | tail -n 40 || true
+              echo ""
+              echo "=== LAST 50 LINES OF build.log ==="
+              tail -n 50 build.log || true
+            } | tee error_summary.txt
+            exit "$EXIT_CODE"
+          fi
 
-14.4 You acknowledge and agree that each member of the group of companies of which Google is the parent shall be third party beneficiaries to the License Agreement and that such other companies shall be entitled to directly enforce, and rely upon, any provision of the License Agreement that confers a benefit on (or rights in favor of) them. Other than this, no other person or company shall be third party beneficiaries to the License Agreement.
+          echo "APK BUILD SUCCESSFUL!"
 
-14.5 EXPORT RESTRICTIONS. THE SDK IS SUBJECT TO UNITED STATES EXPORT LAWS AND REGULATIONS. YOU MUST COMPLY WITH ALL DOMESTIC AND INTERNATIONAL EXPORT LAWS AND REGULATIONS THAT APPLY TO THE SDK. THESE LAWS INCLUDE RESTRICTIONS ON DESTINATIONS, END USERS AND END USE.
+      - name: Check and strip x86_64 .so from fontTools in build bundle
+        id: strip_so
+        run: |
+          REMOVED=0
+          echo "Checking for x86_64 shared libraries in fontTools..."
+          while IFS= read -r -d '' sofile; do
+            INFO=$(file "$sofile" || true)
+            echo "$sofile -> $INFO"
+            if echo "$INFO" | grep -qiE "x86-64|x86_64"; then
+              echo "Removing x86_64 binary: $sofile"
+              rm -f "$sofile"
+              REMOVED=1
+            fi
+          done < <(find .buildozer -path "*fontTools*" -name "*.so" -print0 2>/dev/null || true)
+          echo "removed=$REMOVED" >> "$GITHUB_OUTPUT"
 
-14.6 The rights granted in the License Agreement may not be assigned or transferred by either you or Google without the prior written approval of the other party. Neither you nor Google shall be permitted to delegate their responsibilities or obligations under the License Agreement without the prior written approval of the other party.
+      - name: Rebuild APK if x86_64 .so was removed
+        if: steps.strip_so.outputs.removed == '1'
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          unset CFLAGS
+          yes | buildozer android debug 2>&1 | tee -a build.log
 
-14.7 The License Agreement, and your relationship with Google under the License Agreement, shall be governed by the laws of the State of California without regard to its conflict of laws provisions. You and Google agree to submit to the exclusive jurisdiction of the courts located within the county of Santa Clara, California to resolve any legal matter arising from the License Agreement. Notwithstanding this, you agree that Google shall still be allowed to apply for injunctive remedies (or an equivalent type of urgent legal relief) in any jurisdiction.
+      - name: Upload APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PKPDCL-Bill-Calculator-APK
+          path: bin/*.apk
+          if-no-files-found: error
+          retention-days: 30
 
-
-January 16, 2019
----------------------------------------
-Accept? (y/N): Skipping following packages as the license is not accepted:
-Android SDK Build-Tools 37
-The following packages can not be installed since their licenses or those of the packages they depend on were not accepted:
-  build-tools;37.0.0
-[=======================================] 100% Computing updates...             
-[0m[1;30m# Check that aidl can be executed[0m
-[0m[1;30m# build-tools folder not found /home/runner/.buildozer/android/platform/android-sdk/build-tools[0m
-[0m[1;30m# Search for Aidl[0m
-[0m[1;31m# Aidl not found, please install it.[0m
+      - name: Upload Build Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PKPDCL-Build-Log
+          path: |
+            build.log
+            error_summary.txt
+          if-no-files-found: ignore
+          retention-days: 7
