@@ -52,12 +52,23 @@ jobs:
             cython==3.1.2 \
             setuptools wheel
 
-      - name: Prepare Android SDK licenses
+      - name: Setup Android SDK tools
         run: |
           SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
-          mkdir -p "$SDK_DIR/licenses"
+          mkdir -p "$SDK_DIR/cmdline-tools" "$SDK_DIR/licenses" "$SDK_DIR/tools/bin"
           printf "24333f8a63b6825ea9c5514f83c2829b004d1fee\n" > "$SDK_DIR/licenses/android-sdk-license"
           printf "84831b9409646a918e30573bab4c9c91346d8abd\n" > "$SDK_DIR/licenses/android-sdk-preview-license"
+
+          curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip" -o /tmp/cmdlinetools.zip
+          unzip -q /tmp/cmdlinetools.zip -d "$SDK_DIR/cmdline-tools/tmp"
+          rm -rf "$SDK_DIR/cmdline-tools/latest"
+          mv "$SDK_DIR/cmdline-tools/tmp/cmdline-tools" "$SDK_DIR/cmdline-tools/latest"
+          rm -rf "$SDK_DIR/cmdline-tools/tmp" /tmp/cmdlinetools.zip
+
+          cp -rn "$SDK_DIR/cmdline-tools/latest/"* "$SDK_DIR/tools/" 2>/dev/null || true
+          chmod +x "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" "$SDK_DIR/tools/bin/sdkmanager" 2>/dev/null || true
+
+          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_DIR" --licenses >/dev/null 2>&1 || true
 
       - name: Build Android APK
         run: |
