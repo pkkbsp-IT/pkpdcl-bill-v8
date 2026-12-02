@@ -29,23 +29,13 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Cache Buildozer SDK, NDK and packages
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.buildozer
-            .buildozer/android/platform/build-*/packages
-          key: buildozer-cache-v26-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
-          restore-keys: |
-            buildozer-cache-v26-${{ runner.os }}-py3.11-
-
       - name: Install system dependencies
         env:
           DEBIAN_FRONTEND: noninteractive
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            git zip unzip file ant \
+            git zip unzip file ant curl \
             build-essential ccache \
             autoconf automake libtool \
             pkg-config \
@@ -53,7 +43,6 @@ jobs:
             libffi-dev libssl-dev \
             libltdl-dev \
             libjpeg-dev libpng-dev libfreetype6-dev
-          gcc --version
 
       - name: Install Buildozer and Cython
         run: |
@@ -63,85 +52,18 @@ jobs:
             cython==3.1.2 \
             setuptools wheel
 
-      - name: Check project files
+      - name: Prepare Android SDK licenses
         run: |
-          echo "Checking project..."
-          ls -la
-          test -f buildozer.spec
-          echo "Buildozer spec found!"
-
-      - name: Clean stale build folders
-        run: |
-          rm -rf .buildozer/android/platform/build-* || true
-          rm -rf .buildozer/android/app/_python_bundle || true
-
-      - name: Build Android APK
-        shell: bash
-        run: |
-          export PATH="$HOME/.local/bin:$PATH"
-          unset CFLAGS
-
           SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
           mkdir -p "$SDK_DIR/licenses"
           printf "24333f8a63b6825ea9c5514f83c2829b004d1fee\n" > "$SDK_DIR/licenses/android-sdk-license"
           printf "84831b9409646a918e30573bab4c9c91346d8abd\n" > "$SDK_DIR/licenses/android-sdk-preview-license"
 
-          for sdkmanager_bin in $(find "$SDK_DIR" -name "sdkmanager" -type f 2>/dev/null || true); do
-            yes | "$sdkmanager_bin" --sdk_root="$SDK_DIR" --licenses >/dev/null 2>&1 || true
-            yes | "$sdkmanager_bin" --sdk_root="$SDK_DIR" "platforms;android-34" "build-tools;34.0.0" >/dev/null 2>&1 || true
-          done
-
-          set +e
-          yes | buildozer android debug 2>&1 | tee build.log
-          EXIT_CODE=${PIPESTATUS[0]}
-          set -e
-
-          ls -lh bin/ 2>/dev/null || true
-
-          if ls bin/*.apk >/dev/null 2>&1; then
-            echo "APK file found in bin/! Proceeding with packaging/upload."
-            exit 0
-          fi
-
-          if [ "$EXIT_CODE" -ne 0 ]; then
-            {
-              echo "APK BUILD FAILED! EXIT_CODE=$EXIT_CODE"
-              echo "=== AROUND LAST COMMAND ERROR ==="
-              grep -n -B 45 -A 5 "Buildozer failed to execute the last command" build.log | tail -n 80 || true
-              echo ""
-              echo "=== REAL ERROR LINES ==="
-              grep -iE "(^|[[:space:]])(fatal error:|error:|clang.*error|undefined reference|no such file or directory|modulenotfounderror|importerror|failed building wheel|dependency for .* not resolved|no matching distribution|could not find a version|traceback|exception|c compiler cannot create executables|aidl not found|license is not accepted)" build.log | grep -v "performance hint:" | tail -n 40 || true
-              echo ""
-              echo "=== LAST 50 LINES OF build.log ==="
-              tail -n 50 build.log || true
-            } | tee error_summary.txt
-            exit "$EXIT_CODE"
-          fi
-
-          echo "APK BUILD SUCCESSFUL!"
-
-      - name: Check and strip x86_64 .so from fontTools in build bundle
-        id: strip_so
-        run: |
-          REMOVED=0
-          echo "Checking for x86_64 shared libraries in fontTools..."
-          while IFS= read -r -d '' sofile; do
-            INFO=$(file "$sofile" || true)
-            echo "$sofile -> $INFO"
-            if echo "$INFO" | grep -qiE "x86-64|x86_64"; then
-              echo "Removing x86_64 binary: $sofile"
-              rm -f "$sofile"
-              REMOVED=1
-            fi
-          done < <(find .buildozer -path "*fontTools*" -name "*.so" -print0 2>/dev/null || true)
-          echo "removed=$REMOVED" >> "$GITHUB_OUTPUT"
-
-      - name: Rebuild APK if x86_64 .so was removed
-        if: steps.strip_so.outputs.removed == '1'
+      - name: Build Android APK
         run: |
           export PATH="$HOME/.local/bin:$PATH"
           unset CFLAGS
-          yes | buildozer android debug 2>&1 | tee -a build.log
+          yes | buildozer android debug 2>&1 | tee build.log
 
       - name: Upload APK
         if: success()
@@ -153,12 +75,10 @@ jobs:
           retention-days: 30
 
       - name: Upload Build Log
-        if: always()
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: PKPDCL-Build-Log
-          path: |
-            build.log
-            error_summary.txt
+          path: build.log
           if-no-files-found: ignore
           retention-days: 7
