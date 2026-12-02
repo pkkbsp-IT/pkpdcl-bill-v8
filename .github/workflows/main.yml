@@ -35,9 +35,9 @@ jobs:
           path: |
             ~/.buildozer
             .buildozer/android/platform/build-*/packages
-          key: buildozer-cache-v17-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
+          key: buildozer-cache-v18-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
           restore-keys: |
-            buildozer-cache-v17-${{ runner.os }}-py3.11-
+            buildozer-cache-v18-${{ runner.os }}-py3.11-
 
       - name: Install system dependencies
         env:
@@ -60,7 +60,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install --user \
             buildozer==1.5.0 \
-            cython==3.0.11 \
+            cython==3.1.2 \
             setuptools wheel
 
       - name: Check project files
