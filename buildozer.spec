@@ -16,6 +16,7 @@ fullscreen = 0
 android.permissions = INTERNET,WRITE_EXTERNAL_STORAGE,READ_EXTERNAL_STORAGE,CAMERA,ACCESS_FINE_LOCATION,ACCESS_COARSE_LOCATION
 android.api = 34
 android.minapi = 28
+android.buildtools_version = 34.0.0
 android.ndk = 28c
 android.archs = arm64-v8a
 
