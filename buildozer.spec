@@ -16,7 +16,7 @@ requirements = python3,kivy==2.3.1,cython==3.1.2,pillow==10.4.0,qrcode,pyjnius
 #presplash.filename = %(source.dir)s/presplash.png
 
 # (str) Icon of the application
-#icon.filename = %(source.dir)s/icon.png
+icon.filename = %(source.dir)s/pkpdcl_logo.png
 
 # (str) Supported orientation (one of landscape, sensorLandscape, portrait or all)
 orientation = portrait
