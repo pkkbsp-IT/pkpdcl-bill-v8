@@ -1,147 +1,96 @@
-name: Build PKPDCL APK
+APK BUILD FAILED! EXIT_CODE=1
+=== AROUND LAST COMMAND ERROR ===
 
-on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
+=== REAL ERROR LINES ===
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgUniform2fv' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgUniform2i' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgUniform2i' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgUniform2iv' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgUniform2iv' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgUniform3f' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgUniform3f' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgUniform3fv' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgUniform3fv' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgUniform3i' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgUniform3i' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgUniform3iv' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgUniform3iv' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgUniform4f' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgUniform4f' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgUniform4fv' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgUniform4fv' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgUniform4i' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgUniform4i' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgUniform4iv' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgUniform4iv' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgUniformMatrix4fv' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgUniformMatrix4fv' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgUseProgram' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgUseProgram' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgValidateProgram' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgValidateProgram' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgVertexAttrib1f' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgVertexAttrib1f' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgVertexAttrib2f' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgVertexAttrib2f' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgVertexAttrib3f' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgVertexAttrib3f' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgVertexAttrib4f' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgVertexAttrib4f' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgVertexAttribPointer' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgVertexAttribPointer' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'dbgViewport' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	 	1. Declare 'gil_dbgViewport' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+[1m[90m[DEBUG][39m[0m:   	  adding: traceback.pyc (deflated 55%)
 
-permissions:
-  contents: read
-
-jobs:
-  build:
-    runs-on: ubuntu-22.04
-    timeout-minutes: 120
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Set up Java
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: "17"
-
-      - name: Cache Buildozer SDK, NDK and packages
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.buildozer
-            .buildozer/android/platform/build-*/packages
-          key: buildozer-cache-v18-${{ runner.os }}-py3.11-${{ hashFiles('buildozer.spec', 'recipes/**') }}
-          restore-keys: |
-            buildozer-cache-v18-${{ runner.os }}-py3.11-
-
-      - name: Install system dependencies
-        env:
-          DEBIAN_FRONTEND: noninteractive
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            git zip unzip file ant \
-            build-essential ccache \
-            autoconf automake libtool \
-            pkg-config \
-            zlib1g-dev \
-            libffi-dev libssl-dev \
-            libltdl-dev \
-            libjpeg-dev libpng-dev libfreetype6-dev
-          gcc --version
-
-      - name: Install Buildozer and Cython
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install --user \
-            buildozer==1.5.0 \
-            cython==3.1.2 \
-            setuptools wheel
-
-      - name: Check project files
-        run: |
-          echo "Checking project..."
-          ls -la
-          test -f buildozer.spec
-          echo "Buildozer spec found!"
-
-      - name: Clean stale build folders
-        run: |
-          rm -rf .buildozer/android/platform/build-* || true
-          rm -rf .buildozer/android/app/_python_bundle || true
-
-      - name: Build Android APK
-        shell: bash
-        run: |
-          export PATH="$HOME/.local/bin:$PATH"
-          unset CFLAGS
-
-          set +e
-          yes | buildozer android debug 2>&1 | tee build.log
-          EXIT_CODE=${PIPESTATUS[0]}
-          set -e
-
-          if [ "$EXIT_CODE" -ne 0 ]; then
-            {
-              echo "APK BUILD FAILED! EXIT_CODE=$EXIT_CODE"
-              echo "=== AROUND LAST COMMAND ERROR ==="
-              grep -n -B 45 -A 5 "Buildozer failed to execute the last command" build.log | tail -n 80 || true
-              echo ""
-              echo "=== REAL ERROR LINES ==="
-              grep -iE "(^|[[:space:]])(fatal error:|error:|clang.*error|undefined reference|no such file or directory|modulenotfounderror|importerror|failed building wheel|dependency for .* not resolved|no matching distribution|could not find a version|traceback|exception|c compiler cannot create executables)" build.log | grep -v "performance hint:" | tail -n 40 || true
-              echo ""
-              echo "=== LAST 50 LINES OF build.log ==="
-              tail -n 50 build.log || true
-            } | tee error_summary.txt
-            exit "$EXIT_CODE"
-          fi
-
-          echo "APK BUILD SUCCESSFUL!"
-
-      - name: Check and strip x86_64 .so from fontTools in build bundle
-        id: strip_so
-        run: |
-          REMOVED=0
-          echo "Checking for x86_64 shared libraries in fontTools..."
-          while IFS= read -r -d '' sofile; do
-            INFO=$(file "$sofile" || true)
-            echo "$sofile -> $INFO"
-            if echo "$INFO" | grep -qiE "x86-64|x86_64"; then
-              echo "Removing x86_64 binary: $sofile"
-              rm -f "$sofile"
-              REMOVED=1
-            fi
-          done < <(find .buildozer -path "*fontTools*" -name "*.so" -print0 2>/dev/null || true)
-          echo "removed=$REMOVED" >> "$GITHUB_OUTPUT"
-
-      - name: Rebuild APK if x86_64 .so was removed
-        if: steps.strip_so.outputs.removed == '1'
-        run: |
-          export PATH="$HOME/.local/bin:$PATH"
-          unset CFLAGS
-          yes | buildozer android debug 2>&1 | tee -a build.log
-
-      - name: Upload APK
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: PKPDCL-Bill-Calculator-APK
-          path: bin/*.apk
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: Upload Build Log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: PKPDCL-Build-Log
-          path: |
-            build.log
-            error_summary.txt
-          if-no-files-found: ignore
-          retention-days: 7
+=== LAST 50 LINES OF build.log ===
+[1m[90m[DEBUG][39m[0m:   	> Task :mergeLibDexDebug
+[1m[90m[DEBUG][39m[0m:   	> Task :mergeDebugJavaResource
+[1m[90m[DEBUG][39m[0m:   	> Task :processDebugResources
+[1m[90m[DEBUG][39m[0m:   	> Task :mergeDebugJniLibFolders
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	> Task :compileDebugJavaWithJavac
+[1m[90m[DEBUG][39m[0m:   	Note: Some input files use or override a deprecated API.
+[1m[90m[DEBUG][39m[0m:   	Note: Recompile with -Xlint:deprecation for details.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	> Task :dexBuilderDebug
+[1m[90m[DEBUG][39m[0m:   	> Task :mergeProjectDexDebug
+[1m[90m[DEBUG][39m[0m:   	> Task :mergeDebugNativeLibs
+[1m[90m[DEBUG][39m[0m:   	> Task :validateSigningDebug
+[1m[90m[DEBUG][39m[0m:   	> Task :writeDebugAppMetadata
+[1m[90m[DEBUG][39m[0m:   	> Task :writeDebugSigningConfigVersions
+[1m[90m[DEBUG][39m[0m:   	> Task :stripDebugDebugSymbols
+[1m[90m[DEBUG][39m[0m:   	> Task :packageDebug
+[1m[90m[DEBUG][39m[0m:   	> Task :createDebugApkListingFileRedirect
+[1m[90m[DEBUG][39m[0m:   	> Task :assembleDebug
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	[Incubating] Problems report is available at: file:///home/runner/work/pkpdcl-bill-v8/pkpdcl-bill-v8/.buildozer/android/platform/build-arm64-v8a/dists/pkpdclbilling/build/reports/problems/problems-report.html
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+[1m[90m[DEBUG][39m[0m:   	
+[1m[90m[DEBUG][39m[0m:   	BUILD SUCCESSFUL in 37s
+[1m[90m[DEBUG][39m[0m:   	34 actionable tasks: 33 executed, 1 up-to-date
+[1m[INFO][0m:    [36m<- directory context /home/runner/work/pkpdcl-bill-v8/pkpdcl-bill-v8/.buildozer/android/platform/python-for-android[39m
+[1m[90m[DEBUG][39m[0m:   All possible dists: [<Distribution: name pkpdclbilling with recipes (freetype, hostpython3, jpeg, libffi, openssl, png, sdl2_image, sdl2_mixer, sdl2_ttf, sqlite3, python3, sdl2, pillow, pyjnius, setuptools, android, cython, kivy, chardet, certifi, filetype, six, idna, requests, qrcode, urllib3)>]
+[1m[90m[DEBUG][39m[0m:   Dist matching name and arch: [<Distribution: name pkpdclbilling with recipes (freetype, hostpython3, jpeg, libffi, openssl, png, sdl2_image, sdl2_mixer, sdl2_ttf, sqlite3, python3, sdl2, pillow, pyjnius, setuptools, android, cython, kivy, chardet, certifi, filetype, six, idna, requests, qrcode, urllib3)>]
+[1m[90m[DEBUG][39m[0m:   Dist matching ndk_api and recipe: [<Distribution: name pkpdclbilling with recipes (freetype, hostpython3, jpeg, libffi, openssl, png, sdl2_image, sdl2_mixer, sdl2_ttf, sqlite3, python3, sdl2, pillow, pyjnius, setuptools, android, cython, kivy, chardet, certifi, filetype, six, idna, requests, qrcode, urllib3)>]
+[1m[INFO][0m:    Of the existing distributions, the following meet the given requirements:
+[1m[INFO][0m:    	[32m[1mpkpdclbilling[0m: min API 28, includes recipes ([32mfreetype, hostpython3, jpeg, libffi, openssl, png, sdl2_image, sdl2_mixer, sdl2_ttf, sqlite3, python3, sdl2, pillow, pyjnius, setuptools, android, cython, kivy, chardet, certifi, filetype, six, idna, requests, qrcode, urllib3[0m), built for archs ([34marm64-v8a[0m)
+[1m[INFO][0m:    [1m[94mpkpdclbilling has compatible recipes, using this one[0m
+[1m[INFO][0m:    [1m[32m# Copying android package to current directory[0m[39m
+[1m[INFO][0m:    [1m[32m# Android package filename not found in build output. Guessing...[0m[39m
+[1m[INFO][0m:    [1m[32m# Found android package file: /home/runner/work/pkpdcl-bill-v8/pkpdcl-bill-v8/.buildozer/android/platform/build-arm64-v8a/dists/pkpdclbilling/build/outputs/apk/debug/pkpdclbilling-debug.apk[0m[39m
+[1m[INFO][0m:    # Add version number to android package
+[1m[INFO][0m:    # Android package renamed to pkpdclbilling-debug-0.8.apk
+stty: 'standard input': Inappropriate ioctl for device
+[1m[90m[DEBUG][39m[0m:   [90m->[0m running cp /home/runner/work/pkpdcl-bill-v8/pkpdcl-bill-v8/.buildozer/android/platform/build-arm64-v8a/dists/pkpdclbilling/build/outputs/apk/debug/pkpdclbilling-debug.apk pkpdclbilling-debug-0.8.apk[0m
+No setup.py/pyproject.toml used, copying full private data into .apk.
+Applying Java source code patches...
+Applying patch: src/patches/SDLSurface.java.patch
+Applying patch: src/patches/SDLActivity.java.patch
+[0m[1;34m# Android packaging done![0m
+[0m[1;34m# APK pkpdclbilling-0.8-arm64-v8a-debug.apk available in the bin directory[0m
